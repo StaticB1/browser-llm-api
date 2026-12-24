@@ -127,7 +127,7 @@ class ExtendedDeadline(unittest.TestCase):
 
 
 class RequestTimeout(unittest.IsolatedAsyncioTestCase):
-    """A caller's own ``timeout`` (chatgpt_proof.py --timeout) sets the cap."""
+    """A caller's own ``timeout`` (a --timeout option) sets the cap."""
 
     async def test_a_longer_timeout_waits_past_the_server_default(self):
         # 30 minutes of thinking, then the answer: past the 1500 s default,

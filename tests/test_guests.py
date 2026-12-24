@@ -255,7 +255,7 @@ class GuestChat(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(self.seen["prompt"].startswith(server._WORDS_ONLY))
 
     async def test_a_guest_cannot_set_its_own_timeout(self):
-        # EBE-7813: one guest request must not hold the shared tab for an hour.
+        # One guest request must not hold the shared tab for an hour.
         await self.chat(self.guest, timeout=3600)
         self.assertIsNone(self.seen["timeout"])
         await self.chat(None, timeout=3600)

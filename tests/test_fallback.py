@@ -74,7 +74,7 @@ class FallbackTest(unittest.TestCase):
         self.assertNotIn("model_variant", json.loads(reqs[1].data))
 
     def test_timeout_is_sent_to_this_server_and_dropped_for_the_fallback(self):
-        # EBE-7813: the server waits up to the request's own timeout while the
+        # The server waits up to the request's own timeout while the
         # page still shows ChatGPT thinking; an OpenAI-style fallback rejects it.
         with mock.patch.object(client.urllib.request, "urlopen",
                                side_effect=[urllib.error.URLError("x"), _resp("ok")]) as u, \

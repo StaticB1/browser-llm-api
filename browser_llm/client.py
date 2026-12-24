@@ -55,7 +55,7 @@ def _image_spec(path_or_url):
 
 
 # A text answer at GPT-6 High can think silently for over seven minutes; the
-# server waits while the page still shows it working (EBE-7813), so the client
+# server waits while the page still shows it working, so the client
 # waits as long and tells the server the same limit.
 ASK_TIMEOUT = 1500
 # The server's limit starts once it has the browser and leaves out opening the

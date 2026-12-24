@@ -51,7 +51,7 @@ BASE = os.environ.get("BROWSER_LLM_API", "http://localhost:8081").rstrip("/")
 API_KEY = os.environ.get("BROWSER_LLM_API_KEY", "").strip()
 DEFAULT_TIMEOUT = int(os.environ.get("BROWSER_LLM_MCP_TIMEOUT", "440"))
 # `ask` waits longer: GPT-6 High can think silently for over seven minutes, and
-# the server keeps waiting while the page shows it working (EBE-7813).
+# the server keeps waiting while the page shows it working.
 ASK_TIMEOUT = int(os.environ.get("BROWSER_LLM_MCP_ASK_TIMEOUT", "1500"))
 
 

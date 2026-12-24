@@ -1035,7 +1035,7 @@ def _request_caps(timeout: Optional[float] = None) -> tuple[float, float, float]
     (clamped to ``_REQUEST_TIMEOUT_MIN``..``_REQUEST_TIMEOUT_MAX``) becomes the
     cap for a silent thinking phase and may lower the base; an answer whose
     text is still arriving keeps the streaming cap, so a short ``timeout`` never
-    cuts a long answer mid-stream (second review, EBE-7813)."""
+    cuts a long answer mid-stream."""
     if timeout is None or not math.isfinite(float(timeout)):
         return _BASE_DEADLINE, _MAX_DEADLINE, _THINKING_DEADLINE
     t = min(max(float(timeout), _REQUEST_TIMEOUT_MIN), _REQUEST_TIMEOUT_MAX)
@@ -2190,7 +2190,7 @@ async def chat_completions(req: ChatCompletionRequest, request: Request):
     # A guest's conversations never stay in the owner's account.
     ephemeral = True if guest else _ephemeral(req)
     # A guest key (an outside party) never sets its own limit: one request
-    # could otherwise hold the one shared tab for an hour (second review).
+    # could otherwise hold the one shared tab for an hour.
     timeout = None if guest else req.timeout
     track = _tracked(request, guest)
     if guest and QUOTA.snapshot(guest)["remaining"] <= 0:
